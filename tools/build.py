@@ -33,15 +33,86 @@ T=lambda rows,r=():'<div class="t"><table>'+''.join('<tr>'+''.join(f'<{"th" if i
 L=lambda xs,o='ul':f'<{o}>'+''.join(f'<li>{x}</li>' for x in xs)+f'</{o}>'
 JA='<h2>アクセス解析について</h2><p>サイトをよくするために、Google LLC（アメリカ）のアクセス解析を使っています。</p><ul><li><b>送られる情報</b>：見たページのURL、直前に見たページ、道具を使った回数、ブラウザや端末の種類、IPアドレス、クッキーなどのID</li><li><b>送られない情報</b>：入力した文字や、選んだ項目の中身</li><li><b>使う目的</b>：見られたページや回数を集計し、内容を直すため</li><li><b>止め方</b>：<a href="https://tools.google.com/dlpage/gaoptout?hl=ja">Googleの無効化アドオン</a>か、ブラウザのクッキー設定で止められます</li></ul>'
 
-# ---------- 佐倉市の窓口（出典：sk_hokatsu・sk_shinsei）
-SAKURA=dict(name='佐倉市',
- hokatsu=[('志津北部地域包括支援センター','西ユーカリが丘6丁目12-3（イオンタウンユーカリが丘東街区1階）','043-462-9531','志津北部'),
-  ('志津南部地域包括支援センター','上志津1672-7（志津市民プラザ1階）','043-460-7700','志津南部'),
-  ('臼井・千代田地域包括支援センター','王子台1丁目23（レイクピアウスイ3階）','043-488-3731','臼井・千代田'),
-  ('佐倉地域包括支援センター','宮前3丁目12-1','043-488-5151','佐倉'),
-  ('南部地域包括支援センター','大篠塚1587（南部地域福祉センターB棟1階）','043-483-5520','根郷・和田・弥富')],
- hours='日曜〜金曜の午前8時30分〜午後5時30分（土曜・祝日・12月29日〜1月3日は休み）',
- koreisha=('高齢者福祉課 地域支援班','043-484-6343'),nintei=('介護保険課 介護認定班','043-484-1771'))
+# ---------- 市区町村の窓口（どれも、その市の公式ページで確かめたものだけ。src が出典）
+# hokatsu: (名前, 住所, 電話, 担当の地区)。担当の地区が公式の表にない市は '' にして、areaUrl の一覧へ案内する
+CITIES=dict(
+ sakura=dict(name='佐倉市',pref='千葉県',
+  hokatsu=[('志津北部地域包括支援センター','西ユーカリが丘6丁目12-3（イオンタウンユーカリが丘東街区1階）','043-462-9531','志津北部'),
+   ('志津南部地域包括支援センター','上志津1672-7（志津市民プラザ1階）','043-460-7700','志津南部'),
+   ('臼井・千代田地域包括支援センター','王子台1丁目23（レイクピアウスイ3階）','043-488-3731','臼井・千代田'),
+   ('佐倉地域包括支援センター','宮前3丁目12-1','043-488-5151','佐倉'),
+   ('南部地域包括支援センター','大篠塚1587（南部地域福祉センターB棟1階）','043-483-5520','根郷・和田・弥富')],
+  hours='日曜〜金曜の午前8時30分〜午後5時30分（土曜・祝日・12月29日〜1月3日は休み）',
+  extra='相談は無料で、予約はいりません。状況によっては、家まで来て相談にのってもらえます。',
+  areaUrl='https://www.city.sakura.lg.jp/material/files/group/18/houkatupanfu3.pdf',
+  contact=('高齢者福祉課 地域支援班','043-484-6343'),nintei=('介護保険課 介護認定班','043-484-1771'),
+  apply=[('地域包括支援センターの窓口','担当の地区のセンターへ。日曜も開いています'),('市役所の窓口','介護保険課 介護認定班（社会福祉センター1階）。平日のみ。窓口の受付は午前9時〜午後4時30分'),('郵送','〒285-8501 佐倉市海隣寺町97番地 佐倉市役所 福祉部 介護保険課 介護認定班。市役所に届いた日が申請日になります'),('オンライン','マイナポータルの「ぴったりサービス」。マイナンバーカードと、読み取れるスマートフォンが必要')],
+  docs=['申請書（「介護保険 要介護認定・要支援認定申請書」）','問診票。入院中の人、介護の施設に入っている人はいりません','40〜64歳の人は、医療保険の加入が分かるもの（「資格情報のお知らせ」か「資格確認書」）'],
+  after='市の案内では、結果が届くのは申請から原則30日以内です。',
+  applyUrl='https://www.city.sakura.lg.jp/soshiki/kaigohokenka/10/32/3463.html',
+  src=[('https://www.city.sakura.lg.jp/soshiki/kaigohokenka/10/32/3463.html','佐倉市「【要介護認定】申請から認定までの流れ」'),('https://www.city.sakura.lg.jp/material/files/group/18/houkatupanfu3.pdf','佐倉市「高齢者の相談窓口 地域包括支援センター」'),('https://www.city.sakura.lg.jp/soshiki/kaigohokenka/10/32/20968.html','佐倉市「介護認定にかかる手続きのオンライン申請について」'),('https://www.city.sakura.lg.jp/soshiki/kaigohokenka/dl_kaigohoken/yoshiki_kaigonintei/4627.html','佐倉市「介護保険 要介護・要支援認定申請書」')]),
+ kashiwa=dict(name='柏市',pref='千葉県',
+  hokatsu=[('柏北部地域包括支援センター','小青田1-2-7 アスタリスク102号','04-7140-8818','田中'),
+   ('柏北部第2地域包括支援センター','西原2-9-4 ネオス1階','04-7154-0200','西原、柏の葉'),
+   ('北柏地域包括支援センター','布施1-3 介護老人保健施設はみんぐ1階','04-7130-7800','富勢'),
+   ('北柏第2地域包括支援センター','大山台2-3 モラージュ柏2階','04-7179-5500','松葉、高田・松ヶ崎'),
+   ('柏西口地域包括支援センター','豊四季台1-3-1','04-7142-8008','豊四季台'),
+   ('柏西口第2地域包括支援センター','豊町2-5-25 イオンモール柏3階','04-7147-8001','新富、旭町'),
+   ('柏東口地域包括支援センター','東上町2-6 久大マンション1階','04-7168-7070','柏中央、新田原'),
+   ('柏東口第2地域包括支援センター','中央2-9-12 リッツハウスC号室','04-7192-6610','富里、永楽台'),
+   ('光ケ丘地域包括支援センター','今谷南町4-20','04-7160-0003','光ケ丘、酒井根'),
+   ('柏南部地域包括支援センター','南増尾58-3 リフレッシュプラザ柏1階','04-7160-0002','藤心、南部'),
+   ('柏南部第2地域包括支援センター','加賀3-16-8 ほのぼのプラザますお内','04-7170-9300','増尾'),
+   ('沼南地域包括支援センター','風早1-2-2 沼南社会福祉センター1階','04-7190-1900','風早北部、風早南部、手賀'),
+   ('沼南地域包括支援センター 高柳相談窓口','高柳1-6-6 ヤオコー柏高柳駅前店3階','04-7199-3660','風早北部、風早南部、手賀')],
+  hours='月曜〜土曜の午前8時30分〜午後5時15分（日曜・祝日・年末年始は休み）。北柏第2と柏西口第2は午前10時〜午後6時、高柳相談窓口は午前9時〜午後5時15分',
+  extra='住所によって、担当のセンターが決まっています。',
+  areaUrl='https://www.city.kashiwa.lg.jp/chikihokatsu/sodanyobo/search_hokatsu.html',
+  contact=('地域包括支援課','04-7167-2318'),nintei=('高齢者支援課（認定審査）','04-7167-1134'),
+  apply=[('市役所の窓口','高齢者支援課（別館2階11番窓口）'),('沼南支所','窓口で出せます。出張所では受け付けていません'),('地域包括支援センターの窓口','担当の地区のセンターへ'),('郵送','介護保険被保険者証の原本を同封します（40〜64歳の人は、2回目以降の申請のときだけ）')],
+  docs=['申請書（「介護保険（要介護認定・要支援認定・要介護変更）申請書」）','「要介護認定のための日常生活状況申出書」。主治医が意見書を書くときの参考になる問診票です','介護保険被保険者証の原本（40〜64歳の人は、2回目以降の申請のときだけ）','資格確認書など、医療保険の加入が分かるもの。くわしい条件は市の案内で確かめてください','主治医の名前と医療機関が分かるメモや診察券'],
+  after='市の案内では、結果が出るまで30日程度です。主治医の意見書や調査が遅れると、1か月以上かかる場合もあります。',
+  applyUrl='https://www.city.kashiwa.lg.jp/kourei/anshinanzen/covid19/tetsuzuki/yuso/yokaigo.html',
+  src=[('https://www.city.kashiwa.lg.jp/chikihokatsu/sodanyobo/hokatsushien.html','柏市「柏市地域包括支援センター」（2026年7月29日更新）'),('https://www.city.kashiwa.lg.jp/chikihokatsu/sodanyobo/search_hokatsu.html','柏市「お住まいの地域の包括支援センターを探す」'),('https://www.city.kashiwa.lg.jp/kourei/anshinanzen/covid19/tetsuzuki/yuso/yokaigo.html','柏市「要介護・要支援認定の申請方法」'),('https://www.city.kashiwa.lg.jp/kourei/kaigo/kaigohoken/yokaigoninte/shitsumon.html','柏市「要介護・要支援認定のよくある質問」'),('https://www.city.kashiwa.lg.jp/kourei/kaigo/kaigohoken/yokaigoninte/nagare.html','柏市「要介護認定・要支援認定の流れ」')]),
+ kawagoe=dict(name='川越市',pref='埼玉県',
+  hokatsu=[('川越市地域包括支援センターきた','石原町1-27-7','049-299-6760',''),
+   ('川越市地域包括支援センター中央ひがし','小仙波町2-53-1 川越市医師会館1階','049-227-7878',''),
+   ('川越市地域包括支援センター中央にし','中原町2-1-9 川越市子育て安心施設4階','049-229-5332',''),
+   ('川越市地域包括支援センターひがし','並木新町2-5 桜ビル2階','049-235-7731',''),
+   ('川越市地域包括支援センターひがし分室','大字鴨田3355-1','049-298-7807',''),
+   ('川越市地域包括支援センターたかしな','砂新田4-1-4','049-291-6003',''),
+   ('川越市地域包括支援センターみなみ','中台南1-19-4','049-241-3676',''),
+   ('川越市地域包括支援センターだいとう','南台2-11-4','049-249-7766',''),
+   ('川越市地域包括支援センターかすみ','かすみ野1-1-5 Hauskaaかすみ野1階','049-234-8181',''),
+   ('川越市地域包括支援センターにし','吉田204-2','049-239-0003',''),
+   ('川越市地域包括支援センターにし分室','霞ケ関東1-8-11 1階','049-299-6161','')],
+  hours='月曜〜土曜の午前8時30分〜午後5時15分（祝日・年末年始は原則休み）。分室は月曜〜金曜の午前9時30分〜午後4時',
+  extra='担当のセンターは、自治会ごとに決まっています。',
+  areaUrl='https://www.city.kawagoe.saitama.jp/_res/projects/default_project/_page_/001/006/927/260701_hokatsu.pdf',
+  contact=('地域包括ケア推進課 地域包括担当','049-224-6087'),nintei=('介護保険課 認定担当','049-224-6405'),
+  apply=[('市役所の窓口','介護保険課（本庁舎3階 5番窓口）'),('郵送','介護保険被保険者証を同封します'),('オンライン','マイナポータルの「ぴったりサービス」。マイナンバーカードが必要'),('代わりに出してもらう','地域包括支援センターや、居宅介護支援事業所に頼めます')],
+  docs=['申請書（「介護保険要介護認定・要支援認定申請書」）','介護保険被保険者証（65歳以上の人。40〜64歳の人は、すでに持っている場合）','40〜64歳の人は、医療保険の加入が分かるもの。マイナ保険証があり、申請書に個人番号を書けばいりません','申請のとき、かかりつけの医師の名前と病院の名前を聞かれます'],
+  after='',
+  applyUrl='https://www.city.kawagoe.saitama.jp/kenko/fukushi/1006853/1006863/1006864.html',
+  src=[('https://www.city.kawagoe.saitama.jp/kenko/fukushi/1006925/1006927.html','川越市「川越市地域包括支援センター」（2026年7月1日更新）'),('https://www.city.kawagoe.saitama.jp/_res/projects/default_project/_page_/001/006/927/260701_hokatsu.pdf','川越市「地域包括支援センター担当地区一覧表」（2026年7月1日現在）'),('https://www.city.kawagoe.saitama.jp/kenko/fukushi/1006853/1006863/1006864.html','川越市「要介護認定の申請のしかた」'),('https://www.city.kawagoe.saitama.jp/kurashi/koseki/1001935/1013498.html','川越市「マイナポータル（ぴったりサービス）における行政手続の申請受付」')]),
+ yachiyo=dict(name='八千代市',pref='千葉県',
+  hokatsu=[('勝田台地域包括支援センター','勝田台1-16 京成サンコーポ勝田台E棟111号室','047-481-3515','勝田台・勝田・勝田台南'),
+   ('阿蘇・睦地域包括支援センター','米本団地5-33-101','047-488-9525','米本・米本団地・神野・保品・下高野・堀の内・上高野の一部・桑納・麦丸・桑橋・吉橋・尾崎・島田・島田台・神久保・小池・真木野・佐山・平戸・大学町'),
+   ('村上地域包括支援センター','村上団地2-7-104','047-405-4177','村上・村上南・村上団地・下市場・上高野の一部・勝田台北'),
+   ('八千代台地域包括支援センター','八千代台南1-7-2 新緑ビル1階','047-406-5576','八千代台東・西・南・北'),
+   ('高津・緑が丘地域包括支援センター','高津団地1-13-112','047-489-4655','高津・高津東・緑が丘・緑が丘西・高津団地・大和田新田の一部'),
+   ('大和田地域包括支援センター','ゆりのき台4-1-12 リリーマンションNsビル1階A号室','047-484-6611','大和田・萱田・萱田町・ゆりのき台・大和田新田の一部')],
+  hours='月曜〜金曜の午前8時30分〜午後5時（祝日は休み）',
+  extra='住んでいる地区によって、担当のセンターが決まっています。',
+  areaUrl='https://www.city.yachiyo.lg.jp/soshiki/97/30435.html',
+  contact=('福祉総合相談課 地域包括ケア推進班','047-421-6738'),nintei=('長寿支援課 認定班','047-421-6736'),
+  apply=[('市役所の窓口','長寿支援課'),('支所','窓口で出せます'),('郵送','長寿支援課あて'),('オンライン','「ちば電子申請サービス」（メールアドレスが必要）か、マイナポータルの「ぴったりサービス」（マイナンバーカードが必要）')],
+  docs=['申請書（「介護保険認定申請書」。新規・更新・区分変更で同じ様式です）','40〜64歳の人は、医療保険の加入が分かるもの（マイナポータルの資格情報の画面、「資格情報のお知らせ」、「資格確認書」のどれか）'],
+  after='',
+  applyUrl='https://www.city.yachiyo.lg.jp/soshiki/24/2859.html',
+  src=[('https://www.city.yachiyo.lg.jp/soshiki/97/30435.html','八千代市「地域包括支援センター」'),('https://www.city.yachiyo.lg.jp/uploaded/attachment/36837.pdf','八千代市「高齢者の地域生活支援のしおり」（2025年度版）'),('https://www.city.yachiyo.lg.jp/soshiki/24/2859.html','八千代市「申請・届出様式のダウンロード」'),('https://www.city.yachiyo.lg.jp/soshiki/24/44231.html','八千代市「介護保険に係るぴったりサービスを利用した電子申請について」'),('https://www.city.yachiyo.lg.jp/soshiki/24/66639.html','八千代市「第2号被保険者の要介護・要支援認定申請における医療保険情報の確認方法について」')]),
+)
+ORDER=['sakura','kashiwa','yachiyo','kawagoe']   # 道具の選択肢と一覧に出す順
 tel=lambda n:f'<a class="tel" href="tel:{n.replace("-","")}">{n}</a>'
 
 # ---------- 行程表の道具（/plan/）
@@ -56,10 +127,7 @@ PLAN_FORM='''<form id="f" onsubmit="return false">
 <label><input type="radio" name="a" value="65" checked><span>65歳以上</span></label>
 <label><input type="radio" name="a" value="40"><span>40〜64歳</span></label>
 </div></fieldset>
-<fieldset class="q"><legend>3. その方が住んでいる市区町村</legend><div class="ch two">
-<label><input type="radio" name="c" value="sakura"><span>千葉県佐倉市<small>窓口の電話番号まで出ます</small></span></label>
-<label><input type="radio" name="c" value="other" checked><span>それ以外<small>窓口の探し方を出します</small></span></label>
-</div><div class="sub" id="cw"><label for="cn">市区町村の名前（書かなくても使えます）</label><input type="text" id="cn" maxlength="20" placeholder="例：千葉市" autocomplete="off"></div></fieldset>
+<fieldset class="q"><legend>3. その方が住んでいる市区町村<small>一覧にある市は、窓口の電話番号まで出ます。ない場合は「それ以外」のままで使えます。</small></legend><select id="c" name="c">__OPTS__<option value="other" selected>それ以外</option></select><div class="sub" id="cw"><label for="cn">市区町村の名前（書かなくても使えます）</label><input type="text" id="cn" maxlength="20" placeholder="例：千葉市" autocomplete="off"></div></fieldset>
 <fieldset class="q"><legend>4. あなたの家からの距離</legend><div class="ch two">
 <label><input type="radio" name="d" value="near" checked><span>同居、または近い</span></label>
 <label><input type="radio" name="d" value="far"><span>離れている<small>通うのに片道1時間以上</small></span></label>
@@ -77,7 +145,7 @@ PLAN_FORM='''<form id="f" onsubmit="return false">
 
 PLAN_JS=r'''<script>
 (function(){
-var SK=__SAKURA__,SRC=__SRC__;
+var CT=__CITIES__,SRC=__SRC__;
 var $=function(s){return document.querySelector(s)},f=$('#f'),out=$('#out'),KEY='kaigo90';
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var val=function(n){var e=f.querySelector('input[name="'+n+'"]:checked');return e?e.value:''};
@@ -87,22 +155,22 @@ function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+
 function a(k,t){return '<a href="'+SRC[k]+'">'+t+'</a>'}
 function tel(n){return '<a class="tel" href="tel:'+n.replace(/-/g,'')+'">'+n+'</a>'}
 var d0=$('#d0');d0.value=iso(new Date());d0.max=iso(new Date());
-f.addEventListener('change',function(){$('#cw').hidden=val('c')==='sakura'});
+var cs=$('#c');f.addEventListener('change',function(){$('#cw').hidden=cs.value!=='other'});
 
 function tasks(o){
-  var sk=o.c==='sakura',who=o.a==='40'?'ご家族':'親',T={};
-  var city=sk?'佐倉市':(o.cn||'');
+  var ct=CT[o.c]||null,sk=!!ct,who=o.a==='40'?'ご家族':'親',T={};
+  var city=sk?ct.name:(o.cn||'');
   // 地域包括支援センター
-  var hk=sk?'<p>佐倉市には5か所あります。相談は無料で、予約はいりません。開いているのは'+SK.hours+'です。</p><ul>'+SK.hokatsu.map(function(h){return '<li><b>'+h[3]+'</b>の地区：'+h[0]+'<br>'+tel(h[2])+'</li>'}).join('')+'</ul><p class="n">どのセンターか分からないときは、市の'+SK.koreisha[0]+'へ。'+tel(SK.koreisha[1])+'　町名ごとの担当は'+a('sk_hokatsu','市の案内')+'にあります。</p>'
+  var hk=sk?'<p>'+ct.name+'には'+ct.hokatsu.length+'か所あります。相談は無料です。開いているのは'+ct.hours+'です。</p><ul>'+ct.hokatsu.map(function(h){return '<li>'+(h[3]?'<b>'+h[3]+'</b>：':'')+h[0]+'<br>'+tel(h[2])+'</li>'}).join('')+'</ul><p class="n">どのセンターか分からないときは、市の'+ct.contact[0]+'へ。'+tel(ct.contact[1])+'　担当の地区は<a href="'+ct.areaUrl+'">市の案内</a>で確かめられます。</p>'
     :'<p>'+who+'の住む地域ごとに、担当のセンターが決まっています。相談は無料です。</p><ul><li>'+(city?'<a href="https://www.google.com/search?q='+encodeURIComponent(city+' 地域包括支援センター')+'">「'+esc(city)+' 地域包括支援センター」を検索する</a>':'「（市区町村の名前） 地域包括支援センター」で検索する')+'</li><li>見つからなければ、市区町村の役所の「高齢者の担当」に電話して、担当のセンターを聞く</li></ul>';
   T.hokatsu={t:'地域包括支援センターに電話する',b:'<p>介護の最初の相談先です。家族だけでも相談できます。'+(o.d==='far'?'<b>窓口は、あなたの住む市ではなく、'+who+'が住んでいる市区町村です。</b>':'')+'</p>'+hk+'<div class="say"><i>電話でこう言う</i>「'+(o.a==='40'?'家族':'親')+'の介護のことで相談したいです。'+({in:'いま入院していて、退院後の生活が心配です。',out:'退院の日が近く、要介護認定の申請はまだしていません。',home:'家でひとりで過ごすのが難しくなってきました。',mem:'もの忘れが増えて、心配しています。'}[o.s])+'要介護認定の申請と、これからの進め方を教えてください。」</div>'};
   T.msw={t:'病院の相談員に、面談を申し込む',b:'<p>多くの病院には、退院後の生活の相談にのる人がいます。「医療ソーシャルワーカー」「地域連携室」「患者相談窓口」など、名前は病院によって違います。病棟の看護師に「退院後の相談をしたい」と伝えると、つないでもらえます。</p><p><b>聞くことは3つ</b></p><ul><li>退院は、いつごろになりそうか</li><li>退院したあと、どんな手助けが必要になりそうか</li><li>要介護認定は、いつ申請するのがよいか</li></ul>'};
   T.msw_out={t:'病院の相談員に、今日中に伝える',b:'<p>病棟の看護師に「退院後の相談をしたい」と伝えて、相談員（医療ソーシャルワーカー、地域連携室など）につないでもらいます。</p><div class="say"><i>こう伝える</i>「要介護認定の申請がまだです。退院の日までに何を準備すればよいか、教えてください。」</div><p><b>聞くことは3つ</b></p><ul><li>退院の日に、家で必要になるもの（ベッド、手すり、車いすなど）</li><li>退院してすぐに必要な手助け（食事、入浴、トイレ、薬）</li><li>退院の日を、準備に合わせて相談できるか</li></ul>'};
   T.doc={t:'かかりつけの医師に伝える',b:'<p>要介護認定には、主治医の意見書が必要です。意見書は市区町村が医師に頼みますが、先に「要介護認定を申請します」と医師に伝えておくと、進みやすくなります。</p><p>かかりつけ医がいない場合は、地域包括支援センターに相談してください。</p>'};
-  T.doc_mem={t:'かかりつけの医師に相談する',b:'<p>気になっていることを、日付と一緒にメモにして持っていきます。必要なら、専門の医療機関を紹介してもらえます。</p><p>本人が受診をいやがるときは、無理に連れて行かず、地域包括支援センターに相談してください。'+(sk?'佐倉市のセンターには、認知症の相談を受ける担当者がいます。':'')+'</p>'};
+  T.doc_mem={t:'かかりつけの医師に相談する',b:'<p>気になっていることを、日付と一緒にメモにして持っていきます。必要なら、専門の医療機関を紹介してもらえます。</p><p>本人が受診をいやがるときは、無理に連れて行かず、地域包括支援センターに相談してください。'+(o.c==='sakura'?'佐倉市のセンターには、認知症の相談を受ける担当者がいます。':'')+'</p>'};
   T.work={t:'職場に「家族の介護が始まった」と伝える',b:'<p>上司か人事に伝えます。2025年4月から、申し出た人に使える制度を個別に知らせ、どうしたいかを確かめることが、会社の義務になりました。</p><div class="say"><i>こう伝える</i>「家族に介護が必要になりました。使える制度を教えてください。」</div><p><b>すぐ使える休み：介護休暇</b></p><ul><li>対象の家族1人につき年5日まで（2人以上なら年10日）</li><li>1時間単位で取れます。役所の手続きや、病院の付き添いに使えます</li><li>給料が出るかどうかは、会社の決まりによります</li></ul><p class="n">'+a('kyuka','厚生労働省「介護休暇」')+'</p>'};
   T.hosp={t:'入院費の払い方を確かめる',b:'<p>医療費には、ひと月の自己負担の上限があります（高額療養費）。</p><ul><li>病院でマイナ保険証を使っていれば、手続きなしで、窓口の支払いが上限までになります</li><li>使っていない場合は、加入している医療保険に「限度額適用認定証」を申請します</li><li>食事代と、個室などの差額ベッド代は、上限の対象外です</li></ul><p class="n">'+a('myna','厚生労働省の説明')+'</p>'};
-  var ap=sk?'<p><b>佐倉市の申請先</b>（どれでも同じです）</p><ul><li>担当の地域包括支援センターの窓口</li><li>市役所の'+SK.nintei[0]+'（社会福祉センター1階）'+tel(SK.nintei[1])+'</li><li>郵送（市役所に届いた日が、申請日になります）</li><li>オンライン（マイナポータルの「ぴったりサービス」。マイナンバーカードが必要）</li></ul><p><b>必要な書類</b></p><ul><li>申請書'+(o.s==='in'||o.s==='out'?'':'と、問診票')+'</li>'+(o.a==='40'?'<li>医療保険の加入が分かるもの（「資格情報のお知らせ」か「資格確認書」）</li>':'')+'</ul><p class="n">'+(o.s==='in'||o.s==='out'?'入院中は、問診票はいりません。':'')+a('sk_shinsei','佐倉市の案内')+'・'+a('sk_form','申請書のダウンロード')+'</p>'
+  var ap=sk?'<p><b>'+ct.name+'の申請先</b></p><ul>'+ct.apply.map(function(x){return '<li><b>'+x[0]+'</b>：'+x[1]+'</li>'}).join('')+'</ul><p>問い合わせは、'+ct.nintei[0]+'へ。'+tel(ct.nintei[1])+'</p><p><b>必要なもの</b></p><ul>'+ct.docs.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'+(ct.after?'<p>'+ct.after+'</p>':'')+'<p class="n"><a href="'+ct.applyUrl+'">'+ct.name+'の案内</a></p>'
     :'<p><b>申請先</b>は、'+who+'が住む市区町村の介護保険の窓口か、地域包括支援センターです。郵送やオンラインで受け付けている市区町村もあります。必要な書類は市区町村で少し違うので、電話で確かめてください。</p>';
   T.apply={t:'要介護認定を申請する',b:'<p>介護保険のサービスを使うには、市区町村の「認定」が必要です。<b>家族が申請できます。</b>地域包括支援センターなどに、代わりに出してもらうこともできます。</p>'+(o.s==='in'?'<p>入院中でも申請できます。時期は、病院の相談員と相談して決めてください。</p>':'')+(o.s==='out'?'<p>退院が近いので、<b>今日か明日</b>に出してください。認定は、申請した日までさかのぼって有効になります。</p>':'')+ap+(o.d==='far'?'<p>離れて暮らしている場合は、郵送やオンライン、センターへの代行の依頼が便利です。</p>':'')};
   T.sib={t:'家族で、役割を決める',b:'<p>決めるのは3つです。</p><ul><li><b>窓口になる人</b>：病院、役所、ケアマネジャーとの連絡を1人にまとめる</li><li><b>お金を見る人</b>：介護の費用を、'+who+'本人の年金や貯金から出す場合、誰が管理するか</li><li><b>動ける日</b>：通院の付き添いや、調査の日に、誰が行けるか</li></ul><p>この行程表は、下の「家族に送る」でそのまま共有できます。</p>'};
@@ -110,7 +178,7 @@ function tasks(o){
   T.kekka={t:'結果を待つあいだも、サービスは使える',b:'<p>結果の通知は、法律では申請から原則30日以内です。ただし、平均で30日以内に収まっていたのは、全国で66の保険者（市区町村など）だけでした（2023年度の申請分）。<b>遅れる前提で動いてください。</b></p><ul><li>認定は、申請した日までさかのぼって有効になります</li><li>結果が出る前でも、仮の計画（暫定ケアプラン）でサービスを使えます</li><li>注意：認定が見込みより軽いと、上限を超えた分は全額が自己負担になります。使う量は、ケアマネジャーと相談して決めてください</li></ul><p class="n">'+a('kikan','厚生労働省の公表')+'・'+a('nintei','厚生労働省「要介護認定について」')+'</p>'};
   T.cm={t:'ケアマネジャーを決める',b:'<p>どのサービスを、週に何回使うか。その計画（ケアプラン）を一緒に作る人です。</p><ul><li>「要介護1〜5」の場合：居宅介護支援事業所のケアマネジャー</li><li>「要支援1・2」の場合：地域包括支援センター</li></ul><p>事業所は、地域包括支援センターや市区町村の窓口で教えてもらえます。国の<a href="https://www.kaigokensaku.mhlw.go.jp/">介護サービス情報公表システム</a>でも探せます。合わないと感じたら、あとから変えられます。</p>'};
   T.cm_out={t:'ケアマネジャーを決めて、仮の計画を作ってもらう',b:'<p>結果を待たずに、退院の日からサービスを使うための計画（暫定ケアプラン）を作ってもらいます。事業所は、病院の相談員か地域包括支援センターに教えてもらえます。</p><ul><li>退院の日と、家で必要な手助けを伝える</li><li>病院・ケアマネジャー・家族で話し合う場を、相談員に頼む</li><li>注意：認定が見込みより軽いと、上限を超えた分は全額が自己負担になります</li></ul>'};
-  T.taiin={t:'退院の前に、家の準備をする',b:'<p>病院の相談員に頼んで、病院・ケアマネジャー・家族で話し合う場を作ってもらいます。</p><ul><li>ベッドや車いすは、買わずに借りられるものがあります。ケアマネジャーに相談してください</li><li>手すりや段差の工事は、<b>工事の前に</b>市区町村への申請が必要です。介護保険の対象になる工事費は20万円までで、そのうち1〜3割は自己負担です</li><li>退院の日の移動手段（車いすのまま乗れるタクシーなど）を決める</li></ul>'+(sk?'<p class="n">'+a('sk_kaishu','佐倉市「住宅改修の手引き」')+'</p>':'')};
+  T.taiin={t:'退院の前に、家の準備をする',b:'<p>病院の相談員に頼んで、病院・ケアマネジャー・家族で話し合う場を作ってもらいます。</p><ul><li>ベッドや車いすは、買わずに借りられるものがあります。ケアマネジャーに相談してください</li><li>手すりや段差の工事は、<b>工事の前に</b>市区町村への申請が必要です。介護保険の対象になる工事費は20万円までで、そのうち1〜3割は自己負担です</li><li>退院の日の移動手段（車いすのまま乗れるタクシーなど）を決める</li></ul>'+(o.c==='sakura'?'<p class="n">'+a('sk_kaishu','佐倉市「住宅改修の手引き」')+'</p>':'')};
   T.start={t:'サービスを使い始めて、1か月後に見直す',b:'<p>デイサービス、訪問介護、福祉用具など、ケアプランに沿って始まります。</p><ul><li>手すりや段差の工事は、<b>工事の前に</b>市区町村への申請が必要です。介護保険の対象になる工事費は20万円までで、そのうち1〜3割は自己負担です</li><li>1か月使って合わないところは、ケアマネジャーに伝えれば変えられます</li><li>状態が大きく変わったら、認定のやり直し（区分変更）を申請できます</li></ul>'};
   T.minaoshi={t:'1か月使って、合わないところを直す',b:'<ul><li>回数や時間が合わなければ、ケアマネジャーに伝えれば変えられます</li><li>状態が大きく変わったら、認定のやり直し（区分変更）を申請できます</li><li>あなた自身が休めているかも、確かめてください</li></ul>'};
   T.okane={t:'毎月かかるお金の上限を知る',b:'<p>介護サービスの自己負担は、かかった費用の1〜3割です。さらに、ひと月の上限があります（高額介護サービス費）。</p><ul><li>住民税がかかっている一般的な世帯：月44,400円まで</li><li>世帯の全員が住民税非課税：月24,600円まで</li></ul><p>上限を超えた分は、申請すると戻ります。食費や部屋代は、この上限の対象外です。くわしくは<a href="/okane/">介護にかかるお金</a>へ。</p>'};
@@ -138,7 +206,7 @@ function render(o,done){
     h+='</section>'});
   if(o.j==='emp')h+='<p class="note">介護休業を今日から続けて取った場合、93日目は<b>'+day(new Date(new Date().setHours(0,0,0,0)),92)+'</b>です。使い切る前に、ふだんの勤務で回る形を作ってください。</p>';
   h+='<div class="act"><button id="cp" type="button">家族に送る（コピー）</button><button id="pr" type="button">印刷する</button><button id="rs" type="button">最初からやり直す</button></div><p class="n" id="cm" role="status"></p>';
-  h+='<h2>出典</h2><ul class="n">'+['ryoritsu','kyugyo','kyuka','point','kyufu','nintei','kikan','fee','myna'].concat(o.c==='sakura'?['sk_shinsei','sk_hokatsu','sk_kaishu']:[]).map(function(k){return '<li><a href="'+SRC[k]+'">'+SRC['_'+k]+'</a></li>'}).join('')+'</ul><p class="n">確認日：__CHECKED__。制度や金額は変わることがあります。手続きの前に、必ず窓口で確かめてください。このページは、医療や法律の助言ではありません。</p>';
+  h+='<h2>出典</h2><ul class="n">'+['ryoritsu','kyugyo','kyuka','point','kyufu','nintei','kikan','fee','myna'].concat(o.c==='sakura'?['sk_kaishu']:[]).map(function(k){return '<li><a href="'+SRC[k]+'">'+SRC['_'+k]+'</a></li>'}).join('')+(CT[o.c]?CT[o.c].src.map(function(x){return '<li><a href="'+x[0]+'">'+x[1]+'</a></li>'}).join(''):'')+'</ul><p class="n">確認日：__CHECKED__。制度や金額は変わることがあります。手続きの前に、必ず窓口で確かめてください。このページは、医療や法律の助言ではありません。</p>';
   out.innerHTML=h;out.hidden=false;
   out.dataset.txt='親の介護 はじめの90日（行程表）\n'+txt.join('\n')+'\n\nhttps://kaigo.shiokonbu.com/plan/';
 }
@@ -147,7 +215,7 @@ function load(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e
 var cur=null,done=[];
 f.addEventListener('submit',function(){
   if(!val('s')){f.querySelector('input[name="s"]').focus();return}
-  cur={s:val('s'),a:val('a'),c:val('c'),d:val('d'),j:val('j'),cn:$('#cn').value.trim(),d0:d0.value||iso(new Date())};done=[];
+  cur={s:val('s'),a:val('a'),c:cs.value,d:val('d'),j:val('j'),cn:$('#cn').value.trim(),d0:d0.value||iso(new Date())};done=[];
   render(cur,done);save(cur,done);out.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 });
 out.addEventListener('change',function(e){
@@ -162,17 +230,18 @@ out.addEventListener('input',function(e){
 out.addEventListener('click',function(e){
   var id=e.target.id,m=$('#cm');
   if(id==='pr')window.print();
-  if(id==='rs'){try{localStorage.removeItem(KEY)}catch(x){}out.hidden=true;out.innerHTML='';f.reset();d0.value=iso(new Date());$('#cw').hidden=false;f.scrollIntoView()}
+  if(id==='rs'){try{localStorage.removeItem(KEY)}catch(x){}out.hidden=true;out.innerHTML='';f.reset();cs.value='other';d0.value=iso(new Date());$('#cw').hidden=false;f.scrollIntoView()}
   if(id==='cp'){var t=out.dataset.txt;
     var cpy=function(){if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){m.textContent='コピーしました。LINEやメールに貼り付けて送れます。'},function(){m.textContent='コピーできませんでした。印刷をお使いください。'});else m.textContent='この端末ではコピーできません。印刷をお使いください。'};
     if(navigator.share)navigator.share({text:t}).catch(function(x){if(!x||x.name!=='AbortError')cpy()});else cpy()}
 });
 var hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(function(){return{o:cur,done:done}});
 var s=(hot&&hot.data&&hot.data.o)?hot.data:load();
-if(s&&s.o){cur=s.o;done=s.done||[];['s','a','c','d','j'].forEach(function(n){var e=f.querySelector('input[name="'+n+'"][value="'+cur[n]+'"]');if(e)e.checked=true});$('#cn').value=cur.cn||'';d0.value=cur.d0;$('#cw').hidden=cur.c==='sakura';render(cur,done)}
+if(s&&s.o){cur=s.o;done=s.done||[];['s','a','d','j'].forEach(function(n){var e=f.querySelector('input[name="'+n+'"][value="'+cur[n]+'"]');if(e)e.checked=true});if(!CT[cur.c])cur.c='other';cs.value=cur.c;$('#cn').value=cur.cn||'';d0.value=cur.d0;$('#cw').hidden=cur.c!=='other';render(cur,done)}
 })();
 </script>'''
-PLAN_JS=PLAN_JS.replace('__SAKURA__',json.dumps(SAKURA,ensure_ascii=False)).replace('__SRC__',json.dumps({k:v[0] for k,v in S.items()}|{'_'+k:v[1] for k,v in S.items()},ensure_ascii=False)).replace('__CHECKED__',CHECKED)
+PLAN_FORM=PLAN_FORM.replace('__OPTS__',''.join(f'<option value="{k}">{CITIES[k]["pref"]}{CITIES[k]["name"]}</option>' for k in ORDER))
+PLAN_JS=PLAN_JS.replace('__CITIES__',json.dumps(CITIES,ensure_ascii=False)).replace('__SRC__',json.dumps({k:v[0] for k,v in S.items()}|{'_'+k:v[1] for k,v in S.items()},ensure_ascii=False)).replace('__CHECKED__',CHECKED)
 
 # ---------- ページ
 LIMIT=[('要支援1',50320),('要支援2',105310),('要介護1',167650),('要介護2',197050),('要介護3',270480),('要介護4',309380),('要介護5',362170)]
@@ -184,7 +253,7 @@ f'<p class="n" style="margin-top:22px">丸1つが1日、1行が1週間です。�
 f'<h2>なぜ「90日」なのか</h2><p>仕事を続けながら家族の介護をする人は、2030年に約318万人になると、国は試算しています。</p><p>会社員が介護のために休める「介護休業」は、通算で93日です。国はこの期間を「自分で介護をする期間ではなく、仕事と両立できる体制を整える期間」と説明しています。</p><p>つまり、最初の約90日で<b>「自分がいなくても回る形」を作れるかどうか</b>が、その後の数年を決めます。介護の期間は、平均で4年7か月です。</p>'
 f'<h2>最初の電話は、2本だけ</h2>'+T([['どこへ','何を頼むか'],['病院の相談員','入院している場合。退院の時期と、退院後に必要な手助けを聞く'],['地域包括支援センター','親が住む地域の、介護の相談窓口。要介護認定の申請と、進め方を聞く']])+
 '<p>そのあとの順番は、状況によって変わります。<a href="/plan/">行程表</a>で確かめてください。</p>'
-'<h2>ガイド</h2><div class="cards"><a href="/plan/"><b>行程表をつくる</b>6つの質問に答えると、期限つきのやることリストができます</a><a href="/okane/"><b>介護にかかるお金</b>月にいくらかかるか。自己負担の上限はいくらか</a><a href="/sakura/"><b>佐倉市の窓口</b>地域包括支援センター5か所と、申請の出し先</a></div>'
+'<h2>ガイド</h2><div class="cards"><a href="/plan/"><b>行程表をつくる</b>6つの質問に答えると、期限つきのやることリストができます</a><a href="/okane/"><b>介護にかかるお金</b>月にいくらかかるか。自己負担の上限はいくらか</a><a href="/area/"><b>市区町村の窓口</b>地域包括支援センターの一覧と、申請の出し先</a></div>'
 +SRC('meti','kyugyo','jili','nintei')),
 
 ('/plan/','親の介護 行程表をつくる｜最初の90日のやることリスト','6つの質問に答えると、親の介護の最初の90日にやることが、期限つきの行程表になります。電話での伝え方、申請先、使える休みまで。無料・登録不要。',
@@ -208,27 +277,32 @@ f'<p>対象の家族1人につき、通算93日、3回までです。上限額�
 '<h2>先に確かめておくと、困らないこと</h2><p>介護は平均で4年7か月続きます。費用を親本人の年金や貯金から出せるかどうかで、家族の負担は大きく変わります。年金の額、通帳のある場所、入っている保険を、話せるうちに聞いておいてください。</p><a class="go" href="/plan/">行程表をつくる</a>'
 +SRC('jili','fee','kyufu','kyugyo')),
 
-('/sakura/','佐倉市の地域包括支援センター一覧と要介護認定の申請先','千葉県佐倉市で親の介護が始まったときの窓口。地域包括支援センター5か所の住所・電話・開いている時間と、要介護認定の申請先・必要な書類をまとめました。',
-'<h1>佐倉市で親の介護が始まったら。窓口と申請先</h1><div class="k"><p>結論</p><p>最初の相談は、親が住む地区の地域包括支援センターへ。相談は無料で、予約はいりません。要介護認定の申請も、同じ窓口で出せます。</p></div>'
-'<h2>地域包括支援センター（5か所）</h2><p>'+SAKURA['hours']+'。状況によっては、家まで来て相談にのってもらえます。</p>'
-+T([['地区','センター','電話']]+[[h[3],f'{h[0]}<br><span class="n">{h[1]}</span>',tel(h[2])] for h in SAKURA['hokatsu']])+
-f'<p>町名ごとの担当は、{A("sk_hokatsu","市の案内")}にあります。分からないときは、市の{SAKURA["koreisha"][0]}へ。{tel(SAKURA["koreisha"][1])}</p>'
-'<h2>要介護認定の申請先</h2><p>本人のほか、家族が申請できます。地域包括支援センターやケアマネジャーに、代わりに出してもらうこともできます。</p>'
-+T([['出し方','くわしく'],['地域包括支援センターの窓口','担当の地区のセンターへ。日曜も開いています'],['市役所の窓口',f'{SAKURA["nintei"][0]}（社会福祉センター1階）。平日のみ。窓口の受付は午前9時〜午後4時30分'],['郵送','〒285-8501 佐倉市海隣寺町97番地 佐倉市役所 福祉部 介護保険課 介護認定班。市役所に届いた日が申請日になります'],['オンライン','マイナポータルの「ぴったりサービス」。マイナンバーカードと、読み取れるスマートフォンが必要']])+
-f'<p>申請の問い合わせは、{SAKURA["nintei"][0]}へ。{tel(SAKURA["nintei"][1])}</p>'
-'<h2>必要な書類</h2>'+L(['申請書（「介護保険 要介護認定・要支援認定申請書」）','問診票。入院中の人、介護の施設に入っている人はいりません','40〜64歳の人は、医療保険の加入が分かるもの（「資格情報のお知らせ」か「資格確認書」）'])+
-f'<p>申請書は{A("sk_form","市のページ")}から取り出せます。記入例もあります。</p>'
-'<h2>申請のあと</h2>'+L(['調査員が本人に会い、体や暮らしの様子を聞き取ります。入院中は病院で行われます','市が主治医に意見書を頼みます','審査のあと、結果が届きます。市の案内では、申請から原則30日以内です'],'ol')+
-'<p>結果を待つあいだの進め方は、<a href="/plan/">行程表</a>で確かめられます。</p><a class="go" href="/plan/">佐倉市の行程表をつくる</a>'
-+SRC('sk_shinsei','sk_hokatsu','sk_online','sk_form')),
 
 ('/about/','このサイトについて｜親の介護 はじめの90日','親の介護 はじめの90日の運営と、ページの作り方について。',
 '<h1>このサイトについて</h1>'+T([['項目','内容'],['運営','個人（SHIOKONBU）'],['していること','親の介護が始まった人のための、手続きと段取りの情報提供'],['していないこと','介護の事業所や施設の紹介、申請の代行、医療や法律の助言'],['ページの作り方','国や市区町村の公式の情報をAIが読んで下書きし、出典と確認日を付けています。介護や医療の専門家による監修は、まだ受けていません'],['お金','事業所や施設から、掲載料や紹介料は受け取っていません（2026年12月時点）。広告もありません'],['入力した内容','行程表で選んだ内容は、あなたの端末の中にだけ保存されます。「最初からやり直す」で消せます'],['誤りの連絡','<a href="https://github.com/NORI-silver/kaigo-lp/issues">GitHubの連絡ページ</a>から。公開の場なので、個人情報は書かないでください']])+JA),
 ]
 
+def city_page(k):
+    c=CITIES[k];n=c['name'];hk=c['hokatsu'];has=any(h[3] for h in hk)
+    rows=[(['地区','センター','電話'] if has else ['センター','電話'])]+[([h[3]] if has else [])+[f'{h[0]}<br><span class="n">{h[1]}</span>',tel(h[2])] for h in hk]
+    body=(f'<h1>{n}で親の介護が始まったら。窓口と申請先</h1><div class="k"><p>結論</p><p>最初の相談は、親が住む地区の地域包括支援センターへ。相談は無料です。要介護認定の申請は、{c["apply"][0][0]}などで出せます。</p></div>'
+     f'<h2>地域包括支援センター（{len(hk)}か所）</h2><p>{c["hours"]}。{c["extra"]}</p>'+T(rows)+
+     f'<p>担当の地区は、<a href="{c["areaUrl"]}">市の案内</a>で確かめられます。分からないときは、市の{c["contact"][0]}へ。{tel(c["contact"][1])}</p>'
+     '<h2>要介護認定の申請先</h2><p>本人のほか、家族が申請できます。</p>'+T([['出し方','くわしく']]+[list(x) for x in c['apply']])+
+     f'<p>申請の問い合わせは、{c["nintei"][0]}へ。{tel(c["nintei"][1])}</p>'
+     '<h2>必要なもの</h2>'+L(c['docs'])+f'<p>申請書の様式と最新の案内は、<a href="{c["applyUrl"]}">市のページ</a>で確かめてください。</p>'
+     '<h2>申請のあと</h2>'+L(['調査員が本人に会い、体や暮らしの様子を聞き取ります','市が主治医に意見書を頼みます','審査のあと、結果が届きます'],'ol')+(f'<p>{c["after"]}</p>' if c['after'] else '')+
+     f'<p>結果を待つあいだの進め方は、<a href="/plan/">行程表</a>で確かめられます。</p><a class="go" href="/plan/">{n}の行程表をつくる</a>'
+     '<h2>出典</h2><ul class="n">'+''.join(f'<li><a href="{u}">{t}</a></li>' for u,t in c['src'])+f'</ul><p class="n">確認日：{CHECKED}。窓口や受付時間は変わることがあります。出かける前に、必ず電話で確かめてください。</p>')
+    return (f'/{k}/',f'{n}の地域包括支援センター一覧と要介護認定の申請先',f'{c["pref"]}{n}で親の介護が始まったときの窓口。地域包括支援センター{len(hk)}か所の住所・電話・開いている時間と、要介護認定の申請先・必要なものをまとめました。',body)
+AREA=('/area/','市区町村から窓口を探す｜地域包括支援センターと要介護認定の申請先','親が住む市区町村の、介護の相談窓口（地域包括支援センター）と要介護認定の申請先を、市の公式ページで確かめてまとめています。',
+ '<h1>市区町村から、窓口を探す</h1><p>親が住んでいる市区町村を選んでください。地域包括支援センターの電話と、要介護認定の申請先が分かります。市の公式ページで確かめたものだけを載せています。</p><div class="cards">'+''.join(f'<a href="/{k}/"><b>{CITIES[k]["pref"]}{CITIES[k]["name"]}</b>地域包括支援センター{len(CITIES[k]["hokatsu"])}か所と、申請の出し先</a>' for k in ORDER)+'</div>'
+ '<h2>一覧にない市区町村の場合</h2>'+L(['「（市区町村の名前） 地域包括支援センター」で検索する','見つからなければ、役所の「高齢者の担当」に電話して、担当のセンターを聞く','国の<a href="https://www.kaigokensaku.mhlw.go.jp/">介護サービス情報公表システム</a>でも探せます'])+'<p>窓口は、あなたの住む市ではなく、親が住んでいる市区町村です。市区町村は、順に増やしています。</p><a class="go" href="/plan/">行程表をつくる</a>')
+pages[-1:-1]=[AREA]+[city_page(k) for k in ORDER]
+
 def site(out,pages):
     shutil.rmtree(out,ignore_errors=True);e=html.escape
-    nav=[('/plan/','行程表'),('/okane/','お金'),('/sakura/','佐倉市')]
+    nav=[('/plan/','行程表'),('/okane/','お金'),('/area/','市区町村')]
     foot='<p>このサイトは情報提供だけを行い、事業所や施設の紹介はしていません。制度や金額は、必ず窓口で確かめてください。</p><p><a href="/about/">このサイトについて・アクセス解析</a></p>'
     for p,t,d,body in pages:
         u=f'https://{HOST}{p}';h1=re.search(r'<h1>(.*?)</h1>',body)[1]
