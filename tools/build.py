@@ -680,17 +680,17 @@ def site(out,pages):
         if p!='/':ld|={'datePublished':FIRST,'dateModified':DATES.get(p,FIRST),'description':d}
         os.makedirs(out+p,exist_ok=True)
         open(out+p+'index.html','w').write(f'''<!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="google-site-verification" content="MmM3OGz9LIPxBOmE4jR8GdP4vACP_FrchZwBLT3W0sM">
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="google-site-verification" content="MmM3OGz9LIPxBOmE4jR8GdP4vACP_FrchZwBLT3W0sM">
 <title>{e(t)}</title><meta name="description" content="{e(d)}"><link rel="canonical" href="{u}">
 <meta property="og:title" content="{e(t)}"><meta property="og:description" content="{e(d)}"><meta property="og:url" content="{u}"><meta property="og:site_name" content="{e(NAME)}"><meta property="og:type" content="{'website' if p=='/' else 'article'}">
 <script src="/assets/ga.js" defer></script>
 {HEAD}<style>{CSS}</style><script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script></head>
-<body><header><div class="w"><a class="b" href="/"><img class="brand-icon" src="/favicon.svg" width="26" height="26" alt="">{NAME}</a>{''.join(f'<a href="{a}">{b}</a>' for a,b in nav)}</div></header><main class="w">{body}</main><footer><div class="w">{foot}</div></footer></body></html>''')
+<body><header><div class="w"><a class="b" href="/"><img class="brand-icon" src="/icon-192.png" width="26" height="26" alt="">{NAME}</a>{''.join(f'<a href="{a}">{b}</a>' for a,b in nav)}</div></header><main class="w">{body}</main><footer><div class="w">{foot}</div></footer></body></html>''')
     open(out+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://{HOST}{p[0]}</loc><lastmod>{DATES.get(p[0],FIRST)}</lastmod></url>' for p in pages)+'</urlset>\n')
     open(out+'/robots.txt','w').write(f'User-agent: *\nAllow: /\n\nSitemap: https://{HOST}/sitemap.xml\n');open(out+'/CNAME','w').write(HOST+'\n');open(out+'/.nojekyll','w').close()
     os.makedirs(out+'/assets');open(out+'/assets/ga.js','w').write(open(HERE+'/ga.tpl.js').read().replace('__HOST__',HOST).replace('__TOOLS__','["mk","cp","pr"]'))
     # 生成先は空でも視覚素材が揃う。元の素材は tools/visual/ に置く。
-    for name in ('favicon.svg','favicon.ico','apple-touch-icon.png'):
+    for name in ('icon-192.png','favicon.ico','apple-touch-icon.png'):
         shutil.copyfile(os.path.join(HERE,'visual',name),os.path.join(out,name))
     shutil.copyfile(os.path.join(HERE,'visual','kaigo-roadmap.svg'),os.path.join(out,'assets','kaigo-roadmap.svg'))
 site(OUT,pages)
