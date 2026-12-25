@@ -549,8 +549,8 @@ HEYA=lambda h:T([['段階']+[n for n,_ in h]]+[[NW(d)]+[f'{v[j]:,}' for _,v in h
 TSUKI=lambda i,j:(TOKUYO[i][1][j]+SHOKU[j])*30   # 食費と部屋代の30日分
 pages=[
 ('/','親が倒れたら何をする？最初の90日の行程表｜親の介護 はじめの90日','親の入院や介護が始まったとき、最初の90日にやることを、状況に合わせた1枚の行程表にします。要介護認定の申請、退院の準備、仕事の休み方まで。無料・登録不要。',
-f'<div class="hero full"><div><h1>親が倒れた。最初の90日で、やること。</h1><p>入院、退院、要介護認定、仕事の休み。やることの順番と期限を、あなたの状況に合わせて1枚にします。会員登録はいりません。入力は、どこにも送られません。</p><a class="go" href="/plan/">行程表をつくる（1分）</a></div>{DAYS}</div>'
-f'<p class="n" style="margin-top:22px">丸1つが1日、1行が1週間です。申請の14日目は、このサイトがすすめる目安です。結果の30日は法律上の原則で、実際はもっとかかることが多くあります。</p>'
+f'<div class="hero full"><div><p class="eyebrow">入院・退院・在宅介護の準備</p><h1>親が倒れた。最初の90日で、やること。</h1><p>入院、退院、要介護認定、仕事の休み。やることの順番と期限を、あなたの状況に合わせて1枚にします。会員登録はいりません。入力は、どこにも送られません。</p><a class="go" href="/plan/">行程表をつくる（1分）</a></div>{DAYS}</div>'
+f'<p class="n" style="margin-top:22px">図は準備の流れの一例です。申請は14日目までを目安に。認定結果は申請から原則30日以内ですが、実際はもっとかかることがあります。</p>'
 f'<h2>なぜ「90日」なのか</h2><p>仕事を続けながら家族の介護をする人は、2030年に約318万人になると、国は試算しています。</p><p>会社員が介護のために休める「介護休業」は、通算で93日です。国はこの期間を「自分で介護をする期間ではなく、仕事と両立できる体制を整える期間」と説明しています。</p><p>つまり、最初の約90日で<b>「自分がいなくても回る形」を作れるかどうか</b>が、その後の数年を決めます。介護の期間は、平均で4年7か月です。</p>'
 f'<h2>最初の電話は、2本だけ</h2>'+T([['どこへ','何を頼むか'],['病院の相談員','入院している場合。退院の時期と、退院後に必要な手助けを聞く'],['地域包括支援センター','親が住む地域の、介護の相談窓口。要介護認定の申請と、進め方を聞く']])+
 '<p>そのあとの順番は、状況によって変わります。<a href="/plan/">行程表</a>で確かめてください。</p>'
@@ -685,9 +685,13 @@ def site(out,pages):
 <meta property="og:title" content="{e(t)}"><meta property="og:description" content="{e(d)}"><meta property="og:url" content="{u}"><meta property="og:site_name" content="{e(NAME)}"><meta property="og:type" content="{'website' if p=='/' else 'article'}">
 <script src="/assets/ga.js" defer></script>
 {HEAD}<style>{CSS}</style><script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script></head>
-<body><header><div class="w"><a class="b" href="/">{NAME}</a>{''.join(f'<a href="{a}">{b}</a>' for a,b in nav)}</div></header><main class="w">{body}</main><footer><div class="w">{foot}</div></footer></body></html>''')
+<body><header><div class="w"><a class="b" href="/"><img class="brand-icon" src="/favicon.svg" width="26" height="26" alt="">{NAME}</a>{''.join(f'<a href="{a}">{b}</a>' for a,b in nav)}</div></header><main class="w">{body}</main><footer><div class="w">{foot}</div></footer></body></html>''')
     open(out+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://{HOST}{p[0]}</loc><lastmod>{DATES.get(p[0],FIRST)}</lastmod></url>' for p in pages)+'</urlset>\n')
     open(out+'/robots.txt','w').write(f'User-agent: *\nAllow: /\n\nSitemap: https://{HOST}/sitemap.xml\n');open(out+'/CNAME','w').write(HOST+'\n');open(out+'/.nojekyll','w').close()
     os.makedirs(out+'/assets');open(out+'/assets/ga.js','w').write(open(HERE+'/ga.tpl.js').read().replace('__HOST__',HOST).replace('__TOOLS__','["mk","cp","pr"]'))
+    # 生成先は空でも視覚素材が揃う。元の素材は tools/visual/ に置く。
+    for name in ('favicon.svg','favicon.ico','apple-touch-icon.png'):
+        shutil.copyfile(os.path.join(HERE,'visual',name),os.path.join(out,name))
+    shutil.copyfile(os.path.join(HERE,'visual','kaigo-roadmap.svg'),os.path.join(out,'assets','kaigo-roadmap.svg'))
 site(OUT,pages)
 print('built',len(pages),'pages ->',OUT)
