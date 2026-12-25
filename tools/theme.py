@@ -13,7 +13,7 @@ G='<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel
 HEAD=G%'Zen+Old+Mincho:wght@700;900&family=Zen+Kaku+Gothic+New:wght@400;700'
 CSS=BASE+''':root{--ink:#241d19;--ac:#b0401a;--sub:#6a605a;--ln:#e6dfd9;--tint:#fbf3ee;--f:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;--hf:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--hw:900}
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:34px 64px;align-items:center;padding-top:22px}.hero h1{margin:0 0 20px;font-size:clamp(35px,4.7vw,58px)}@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:clamp(34px,9.4vw,48px)}}
-.days svg{display:block;width:100%;height:auto;max-width:440px}.days text{font-family:var(--f)}
+.days img{display:block;width:100%;height:auto;max-width:520px}.hero .eyebrow{color:#803b23;font-size:.89rem;font-weight:700;letter-spacing:.07em;margin:0 0 10px}.brand-icon{width:26px;height:26px;margin-right:8px;flex:none}@media(max-width:560px){.hero{gap:15px;padding-top:14px}}
 /* 行程表の道具 */
 .q{border:0;padding:0;margin:0 0 30px;min-width:0}.q legend{font:var(--hw) 21px/1.5 var(--hf);padding:0;margin-bottom:10px}.q small{display:block;font:400 15px/1.7 var(--f);color:var(--sub)}
 .ch{display:grid;gap:10px}.ch label{display:block;cursor:pointer;position:relative}.ch input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.ch span{display:block;border:2px solid var(--ln);border-radius:6px;padding:13px 16px;line-height:1.6;font-weight:700}.ch span small{font-weight:400}.ch input:checked+span{border-color:var(--ink);background:var(--ink);color:#fff}.ch input:checked+span small{color:#e9ddd6}.ch input:focus-visible+span{outline:3px solid var(--ac);outline-offset:3px}
@@ -29,16 +29,5 @@ CSS=BASE+''':root{--ink:#241d19;--ac:#b0401a;--sub:#6a605a;--ln:#e6dfd9;--tint:#
 .act{display:flex;flex-wrap:wrap;gap:12px;margin:34px 0 10px}.note{background:var(--tint);padding:16px 18px;margin:22px 0;border-radius:6px}
 .bars{margin:26px 0 8px}.bars div{display:grid;grid-template-columns:5.5em 1fr;gap:12px;align-items:center;margin:10px 0}.bars i{display:block;height:34px;background:var(--ac);border-radius:0 4px 4px 0;min-width:4px}.bars span{display:flex;align-items:center;gap:12px;font-weight:700}.bars b{white-space:nowrap}
 @media print{header,footer,.act,form,.go,.tk summary{display:none!important}body{font-size:12pt;line-height:1.6}.tk{break-inside:avoid}#out{margin-top:0}}'''
-def days():
-    """93日を、1週間を1行にして並べた図。節目の日だけ色をつける。"""
-    marks={1:'1日目　相談の電話を2本',14:'14日目まで　要介護認定を申請',30:'30日ごろ　結果の目安',93:'93日　介護休業の上限'}
-    o='';lab=''
-    for d in range(1,94):
-        c=(d-1)%7;r=(d-1)//7;x=16+c*25;y=16+r*25
-        if d in marks:
-            o+=f'<circle cx="{x}" cy="{y}" r="10" fill="#b0401a"/>'
-            ly={1:16,14:16+25*1,30:16+25*4,93:16+25*13}[d]
-            lab+=f'<path d="M{x+13} {y}H196" stroke="#b0401a" stroke-width="1.5"/><text x="202" y="{ly+6}" font-size="15" font-weight="700" fill="#241d19">{marks[d]}</text>'
-        else:o+=f'<circle cx="{x}" cy="{y}" r="8.5" fill="#fff" stroke="#d9cfc7" stroke-width="1.6"/>'
-    return f'<div class="days"><svg viewBox="0 0 440 360" role="img" aria-label="93日を1週間ごとに並べた図。1日目に相談の電話、14日目までに要介護認定の申請、30日ごろに結果の目安、93日が介護休業の上限">{o}{lab}</svg></div>'
-DAYS=days()
+# 画面表示の図は、tools/visual/ の軽量な原本からコピーする。
+DAYS='<div class="days"><img src="/assets/kaigo-roadmap.svg" width="520" height="390" alt="介護の行程表：相談先を確認し、申請と退院に備え、その後の暮らしと仕事を整える"></div>'
