@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 390" width="520" height="390" role="img" aria-labelledby="title desc"><title id="title">親の介護の行程表</title><desc id="desc">まず相談先を確認し、申請や退院に備え、その後の暮らしと仕事を整える流れを描いた図。</desc>
+<rect width="520" height="390" rx="28" fill="#f7f0e6"/><rect x="14" y="14" width="492" height="362" rx="19" fill="none" stroke="#d9c8b5" stroke-dasharray="2 6"/>
+<path d="M64 111v181" fill="none" stroke="#aa5c3a" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"/>
+<g font-family="system-ui,sans-serif">
+<text x="44" y="60" fill="#77402c" font-size="15" font-weight="700" letter-spacing="2">介護のスタートガイド</text>
+<text x="474" y="60" text-anchor="end" font-size="14" fill="#675c50">最初の90日</text>
+<g fill="#fffaf3" stroke="#e2d0bb"><rect x="96" y="88" width="378" height="74" rx="11"/><rect x="96" y="182" width="378" height="74" rx="11"/><rect x="96" y="276" width="378" height="74" rx="11"/></g>
+<g fill="#974323"><circle cx="64" cy="125" r="15"/><circle cx="64" cy="219" r="15"/><circle cx="64" cy="313" r="15"/></g>
+<g fill="#fff8ed" font-size="13" font-weight="700" text-anchor="middle"><text x="64" y="130">1</text><text x="64" y="224">2</text><text x="64" y="318">3</text></g>
+<g fill="#38291e" font-size="23" font-weight="700"><text x="119" y="121">まず相談する</text><text x="119" y="215">申請・退院に備える</text><text x="119" y="309">暮らしと仕事を整える</text></g>
+<g fill="#655447" font-size="16"><text x="120" y="145">病院や地域の相談窓口へ</text><text x="120" y="239">要介護認定の申請、退院後の準備</text><text x="120" y="333">介護サービスや勤務先の制度を確認</text></g>
+<path d="M442 121l7 7-7 7m0 80 7 7-7 7m0 80 7 7-7 7" fill="none" stroke="#974323" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g></svg>
