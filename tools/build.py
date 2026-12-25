@@ -433,7 +433,7 @@ def site(out,pages):
         if p!='/':ld|={'datePublished':FIRST,'dateModified':DATES.get(p,FIRST),'description':d}
         os.makedirs(out+p,exist_ok=True)
         open(out+p+'index.html','w').write(f'''<!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="google-site-verification" content="MmM3OGz9LIPxBOmE4jR8GdP4vACP_FrchZwBLT3W0sM">
 <title>{e(t)}</title><meta name="description" content="{e(d)}"><link rel="canonical" href="{u}">
 <meta property="og:title" content="{e(t)}"><meta property="og:description" content="{e(d)}"><meta property="og:url" content="{u}"><meta property="og:site_name" content="{e(NAME)}"><meta property="og:type" content="{'website' if p=='/' else 'article'}">
 <script src="/assets/ga.js" defer></script>
