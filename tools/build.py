@@ -46,7 +46,7 @@ SRC=lambda *ks:'<h2>出典</h2><ul class="n">'+''.join(f'<li>{A(k)}</li>' for k 
 T=lambda rows,r=():'<div class="t"><table>'+''.join('<tr>'+''.join(f'<{"th" if i==0 or j==0 else "td"}{" class=r" if j in r else ""}>{c}</{"th" if i==0 or j==0 else "td"}>' for j,c in enumerate(row))+'</tr>' for i,row in enumerate(rows))+'</table></div>'
 NW=lambda t:f'<span style="white-space:nowrap">{t}</span>'   # 表の短い見出しを、途中で折り返さない
 L=lambda xs,o='ul':f'<{o}>'+''.join(f'<li>{x}</li>' for x in xs)+f'</{o}>'
-JA='<h2>アクセス解析について</h2><p>サイトをよくするために、Google LLC（アメリカ）のアクセス解析を使っています。</p><ul><li><b>送られる情報</b>：見たページのURL、直前に見たページ、道具を使った回数、ブラウザや端末の種類、IPアドレス、クッキーなどのID</li><li><b>送られない情報</b>：入力した文字や、選んだ項目の中身</li><li><b>使う目的</b>：見られたページや回数を集計し、内容を直すため</li><li><b>止め方</b>：<a href="https://tools.google.com/dlpage/gaoptout?hl=ja">Googleの無効化アドオン</a>か、ブラウザのクッキー設定で止められます</li></ul>'
+JA='<h2>アクセス解析について</h2><p>サイトをよくするために、Google LLC（アメリカ）のアクセス解析を使っています。</p><ul><li><b>送られる情報</b>：見たページのURL、直前に見たページ、道具を使った回数、電話番号や外部のページへのリンクを押した回数（どの窓口か、どのページかは送りません）、ブラウザや端末の種類、IPアドレス、クッキーなどのID</li><li><b>送られない情報</b>：入力した文字や、選んだ項目の中身</li><li><b>使う目的</b>：見られたページや回数を集計し、内容を直すため</li><li><b>止め方</b>：<a href="https://tools.google.com/dlpage/gaoptout?hl=ja">Googleの無効化アドオン</a>か、ブラウザのクッキー設定で止められます</li></ul>'
 
 # ---------- 市区町村の窓口（どれも、その市の公式ページで確かめたものだけ。src が出典）
 # hokatsu: (名前, 住所, 電話, 担当の地区)。担当の地区が公式の表にない市は '' にして、areaUrl の一覧へ案内する
