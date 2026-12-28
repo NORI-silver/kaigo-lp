@@ -405,7 +405,7 @@ ORDER=['nerima','hachioji','chiba','sakura','kashiwa','yachiyo','matsudo','funab
 # センターの数。支所や分室を1行ずつ載せていて、市のいう数と違う市だけ、num に市の数を書く
 for c in CITIES.values(): c.setdefault('num',len(c['hokatsu']))
 # 国のマイナポータルの電子申請が止まっているあいだの注意書き。オンラインの出し方にマイナポータルがある市だけに出る。再開を確かめたら STOP='' にし、市ごとの追記 stopx も消す
-STOP='マイナポータルを使った電子申請は、2026年12月19日から全国で止まっています。再開の日は決まっていません（12月25日に確認）。<b>いまは、窓口か郵送で出してください。</b><a href="https://myna.go.jp/html/info/index.html">マイナポータルのお知らせ</a>'
+STOP='マイナポータルを使った電子申請は、2026年12月19日から全国で止まっています。デジタル庁は、2027年1月のできるだけ早い時期の再開を目指しています（12月28日に確認）。<b>いまは、窓口か郵送で出してください。</b><a href="https://myna.go.jp/html/info/index.html">マイナポータルのお知らせ</a>'
 for c in CITIES.values(): c['stop']=STOP+c.get('stopx','') if any('マイナポータル' in x[1] for x in c['apply']) else ''
 tel=lambda n:f'<a class="tel" href="tel:{n.replace("-","")}">{n}</a>'
 
