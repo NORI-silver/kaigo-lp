@@ -14,7 +14,7 @@
   s.src = "https://www.googletagmanager.com/gtag/js?id=" + ID;
   document.head.appendChild(s);
   // 道具が使われた回数だけを数える（選んだ中身は送らない）
-  // 窓口へ進んだ回数も数える（2026-12-26 Nori「つないだ数はかなり重要」）。送るのは種類と、押したページだけ。どの窓口・どの番号・どのリンク先かは送らない。
+  // 窓口へ進んだ回数も数える（2026-12-26 運営者「つないだ数はかなり重要」）。送るのは種類と、押したページだけ。どの窓口・どの番号・どのリンク先かは送らない。
   //   tel_click＝電話番号を押した／outbound_click＝市区町村などの外部のページへ進んだ
   document.addEventListener("click", function(e){
     var t = e.target.closest && e.target, b = t && t.closest("button[id]"), a = t && t.closest("a[href]");
